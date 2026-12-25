@@ -1,2 +1,89 @@
+#include <SFML/Graphics.hpp>
+#include <optional>
 #include "player.h"
+#include <algorithm>
+#include <SFML/Config.hpp>
+#include <iostream>
+#include "player.h"
+#include "../World/map.h"
+
+// Create and initalise player, control its properties and handle player related behaviour
+
+Player::Player()
+{
+    playerSprite.setSize({ 25.f, 25.f });
+    playerSprite.setFillColor(sf::Color::Red);
+    playerSprite.setPosition({ 375.f, 275.f });
+}
+
+// Draws player to the screen via the sf window
+void Player::draw(sf::RenderWindow& window)
+{
+    window.draw(playerSprite);
+}
+
+
+// takes vector from input.cpp to apply movement
+void Player::Move(sf::Vector2f vec, float deltaTime, const Map& map)
+{
+    // get player pos
+    sf::Vector2f pos = playerSprite.getPosition();
+
+    sf::Vector2f moveSpeedVector;
+
+
+    // Normalise vector if going diagonally, revert normalised vector if 'sliding' against a wall
+    if (vec.y != 0 && vec.x != 0)
+    {
+        if (pos.x == 0 || pos.x == 775 || pos.y == 0 || pos.y == 575)
+        {
+            moveSpeedVector = vec;
+        }
+        else
+        {
+            moveSpeedVector = vec.normalized();
+        }
+    }
+    else
+    {
+        moveSpeedVector = vec;
+    }
+
+    sf::Vector2f abovePlayerPos;
+    abovePlayerPos.y = playerSprite.getPosition().y + 5.f;
+
+    sf::Vector2f belowPlayerPos;
+    abovePlayerPos.y = playerSprite.getPosition().y - 5.f;
+
+    sf::Vector2f rightOfPlayerPos;
+    rightOfPlayerPos.x = playerSprite.getPosition().x + 5.f;
+
+    sf::Vector2f leftOfPlayerPos;
+    leftOfPlayerPos.x = playerSprite.getPosition().x - 5.f;
+
+    if (!map.CheckCollision(this->getPlayerBounds()))
+    {
+        // calculate x movement & map bounds
+        pos.x += moveSpeedVector.x * moveSpeed * deltaTime;
+        pos.x = std::clamp(pos.x, 0.f, 775.f);
+
+        // calculate y movement & map bounds
+        pos.y += moveSpeedVector.y * moveSpeed * deltaTime;
+        pos.y = std::clamp(pos.y, 0.f, 575.f);
+    }
+
+    playerSprite.setPosition(pos);
+    
+}
+
+sf::FloatRect Player::getPlayerBounds()
+{
+    return playerSprite.getGlobalBounds();
+}
+
+// Creates floatRect for checking collisions from proposed positions
+//sf::FloatRect Player::ConstructFloatRect(sf::Vector2f pos)
+//{
+//
+//}
 
