@@ -8,9 +8,9 @@ Map::Map()
 
 void Map::draw(sf::RenderWindow& window)
 {
-    for (int x = 0; x < 12; x++)
+    for (int y = 0; y < 16; y++)
     {
-        for (int y = 0; y < 16; y++)
+        for (int x = 0; x < 12; x++)
         {
             mapArr[x][y].draw(window);
         }
@@ -37,6 +37,15 @@ void Map::CreateMap(int width, int height)
                     (y * tileSize)
                 );                
             }
+            else if (x == 4)
+            {
+                mapArr[y][x] = TerrainBlock(
+                    TerrainType::Rock,
+                    (x * tileSize),
+                    (y * tileSize)
+                );
+            }
+
             else {
                 mapArr[y][x] = TerrainBlock(
                     TerrainType::Grass,
@@ -49,23 +58,24 @@ void Map::CreateMap(int width, int height)
     }
 }
 
+// Check param's bounds against terrain bounds (for hasCollision)
 bool Map::CheckCollision(const sf::FloatRect& playerBounds) const
 {
-    for (int x = 0; x < 12; x++)
+    for (int y = 0; y < 12; y++)
     {
-        for (int y = 0; y < 16; y++)
+        for (int x = 0; x < 16; x++)
         {
-            if (mapArr[x][y].getBounds().findIntersection(playerBounds))
+            if (mapArr[y][x].getCollision())
             {
-                if (mapArr[x][y].getCollision())
+                if (mapArr[y][x].getBounds().findIntersection(playerBounds))
                 {
                     return true;
-                    //std::cout << "Intersecting with terrain that has collider" << std::endl;
                 }
-                return false;
-            }            
+            }
         }
     }
+
+    return false;
 }
 
 void TerrainBlock::draw(sf::RenderWindow& window)

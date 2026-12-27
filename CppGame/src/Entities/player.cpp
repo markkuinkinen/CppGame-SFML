@@ -32,6 +32,8 @@ void Player::Move(sf::Vector2f vec, float deltaTime, const Map& map)
     sf::Vector2f moveSpeedVector;
 
 
+
+    // REMOVE LATER
     // Normalise vector if going diagonally, revert normalised vector if 'sliding' against a wall
     if (vec.y != 0 && vec.x != 0)
     {
@@ -49,27 +51,36 @@ void Player::Move(sf::Vector2f vec, float deltaTime, const Map& map)
         moveSpeedVector = vec;
     }
 
-    sf::Vector2f abovePlayerPos;
-    abovePlayerPos.y = playerSprite.getPosition().y + 5.f;
 
-    sf::Vector2f belowPlayerPos;
-    abovePlayerPos.y = playerSprite.getPosition().y - 5.f;
+    // Calculate proposed position for X movement
+    sf::FloatRect proposedPosX = ConstructFloatRect(pos);
 
-    sf::Vector2f rightOfPlayerPos;
-    rightOfPlayerPos.x = playerSprite.getPosition().x + 5.f;
+    proposedPosX.position.x += moveSpeedVector.x * moveSpeed * deltaTime;
 
-    sf::Vector2f leftOfPlayerPos;
-    leftOfPlayerPos.x = playerSprite.getPosition().x - 5.f;
-
-    if (!map.CheckCollision(this->getPlayerBounds()))
+    // Check X collision
+    if (!map.CheckCollision(proposedPosX))
     {
-        // calculate x movement & map bounds
         pos.x += moveSpeedVector.x * moveSpeed * deltaTime;
-        pos.x = std::clamp(pos.x, 0.f, 775.f);
+        std::cout << "NO X" << std::endl;
+    }
+    else {
+        std::cout << "YES X" << std::endl;
 
-        // calculate y movement & map bounds
+    }
+
+    // Calculate proposed position for Y movement
+    sf::FloatRect proposedPosY = ConstructFloatRect(pos);
+    proposedPosY.position.y += moveSpeedVector.y * moveSpeed * deltaTime;
+
+    // Check Y collision
+    if (!map.CheckCollision(proposedPosY))
+    {
         pos.y += moveSpeedVector.y * moveSpeed * deltaTime;
-        pos.y = std::clamp(pos.y, 0.f, 575.f);
+        std::cout << "NO Y" << std::endl;
+    }
+    else 
+    {
+        std::cout << "YES Y" << std::endl;
     }
 
     playerSprite.setPosition(pos);
@@ -81,9 +92,14 @@ sf::FloatRect Player::getPlayerBounds()
     return playerSprite.getGlobalBounds();
 }
 
-// Creates floatRect for checking collisions from proposed positions
-//sf::FloatRect Player::ConstructFloatRect(sf::Vector2f pos)
-//{
-//
-//}
+ //Creates floatRect for checking collisions from proposed positions
+sf::FloatRect Player::ConstructFloatRect(sf::Vector2f pos)
+{
+    sf::FloatRect proposedBounds(
+        pos,
+        playerSprite.getSize()
+    );
+
+    return proposedBounds;
+}
 

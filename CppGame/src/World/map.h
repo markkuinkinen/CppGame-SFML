@@ -61,4 +61,5 @@ private:
 	TerrainBlock mapArr[12][16];	// 16x12 map with 50px x 50px blocks	
 	//const int mapSizeX;
 	//const int mapSizeY;
+
 };
