@@ -4,6 +4,7 @@
 #include "Entities/player.h"
 #include "Systems/Input.h"
 #include "World/map.h"
+#include <iostream>
 
 int main()
 {
@@ -24,10 +25,17 @@ int main()
     // Game clock
     sf::Clock clock;
 
-    // Map
-    Map map;
-    map.CreateMap(800, 600);
+    // Loads textures
+    TerrainTextures terrainTextures;
 
+    if (!terrainTextures.Load())
+    {
+        std::cout << "textures didn't load";
+    }
+
+    // Map
+    Map map(terrainTextures);
+    map.CreateMap(800, 600);
     // Game loop
     while (window.isOpen())
     {

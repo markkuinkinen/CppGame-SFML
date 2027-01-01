@@ -1,18 +1,22 @@
 #include "map.h"
+#include "TerrainBlock.h"
 #include <iostream>
 
-Map::Map()
+
+
+
+Map::Map(const TerrainTextures& textures)
+    : textures(textures)
 {
 }
 
-
 void Map::draw(sf::RenderWindow& window)
 {
-    for (int y = 0; y < 16; y++)
+    for (int y = 0; y < 12; y++)
     {
-        for (int x = 0; x < 12; x++)
+        for (int x = 0; x < 16; x++)
         {
-            mapArr[x][y].draw(window);
+            mapArr[y][x].draw(window);
         }
     }
 }
@@ -29,31 +33,21 @@ void Map::CreateMap(int width, int height)
     {
         for (int x = 0; x < columns; x++)
         {
-            if (y == 3)
+            TerrainType type = TerrainType::Grass;
+            const sf::Texture* texture = &textures.grassTexture;
+
+            if (y == 3 || x == 4)
             {
-                mapArr[y][x] = TerrainBlock(
-                    TerrainType::Rock,
-                    (x * tileSize),
-                    (y * tileSize)
-                );                
-            }
-            else if (x == 4)
-            {
-                mapArr[y][x] = TerrainBlock(
-                    TerrainType::Rock,
-                    (x * tileSize),
-                    (y * tileSize)
-                );
+                type = TerrainType::Rock;
+                texture = &textures.rockTexture;
             }
 
-            else {
-                mapArr[y][x] = TerrainBlock(
-                    TerrainType::Grass,
-                    (x * tileSize),
-                    (y * tileSize)
-                );
-            }
-
+            mapArr[y][x] = TerrainBlock(
+                type,
+                static_cast<float>(x * tileSize),
+                static_cast<float>(y * tileSize),
+                *texture
+            );
         }
     }
 }
@@ -76,21 +70,5 @@ bool Map::CheckCollision(const sf::FloatRect& playerBounds) const
     }
 
     return false;
-}
-
-void TerrainBlock::draw(sf::RenderWindow& window)
-{
-	window.draw(blockSprite);
-}
-
-bool TerrainBlock::getCollision() const
-{
-    return this->hasCollision;
-}
-
-// return terrain block bounding rectangle
-sf::FloatRect TerrainBlock::getBounds() const
-{
-    return blockSprite.getGlobalBounds();
 }
 

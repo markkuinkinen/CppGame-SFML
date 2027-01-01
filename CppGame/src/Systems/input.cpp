@@ -1,4 +1,6 @@
 #include "input.h"
+#include <iostream>
+
 
 Input::Input()
 {
@@ -7,6 +9,8 @@ Input::Input()
 // handles input, returns vector (used in player.cpp)
 sf::Vector2f Input::InputPressed()
 {
+    InteractPressed();
+
     sf::Vector2f vec;
     vec.x = 0;
     vec.y = 0;
@@ -29,3 +33,14 @@ sf::Vector2f Input::InputPressed()
 }
 
 
+void Input::InteractPressed()
+{
+    bool eIsPressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E);
+
+    if (eIsPressed && !eWasPressed)
+    {
+        std::cout << "Interact was pressed" << std::endl;
+    }
+
+    eWasPressed = eIsPressed;
+}

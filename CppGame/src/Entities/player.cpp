@@ -61,11 +61,6 @@ void Player::Move(sf::Vector2f vec, float deltaTime, const Map& map)
     if (!map.CheckCollision(proposedPosX))
     {
         pos.x += moveSpeedVector.x * moveSpeed * deltaTime;
-        std::cout << "NO X" << std::endl;
-    }
-    else {
-        std::cout << "YES X" << std::endl;
-
     }
 
     // Calculate proposed position for Y movement
@@ -76,11 +71,6 @@ void Player::Move(sf::Vector2f vec, float deltaTime, const Map& map)
     if (!map.CheckCollision(proposedPosY))
     {
         pos.y += moveSpeedVector.y * moveSpeed * deltaTime;
-        std::cout << "NO Y" << std::endl;
-    }
-    else 
-    {
-        std::cout << "YES Y" << std::endl;
     }
 
     playerSprite.setPosition(pos);

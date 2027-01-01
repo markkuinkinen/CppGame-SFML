@@ -8,4 +8,9 @@ public:
 	Input();
 
 	sf::Vector2f InputPressed();
+
+	void InteractPressed();
+
+private:
+	bool eWasPressed;
 };
